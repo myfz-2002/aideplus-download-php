@@ -67,3 +67,43 @@ index.php?line=2
 ## 说明
 
 本项目不包含统计后端，也不包含 QQ 机器人代码。
+
+## English
+
+### Requirements
+- PHP 7.4+ (PHP 8.x recommended)
+- Extensions: `curl`, `openssl`, `json`
+- Writable `cache/` directory
+- No database or Composer required
+
+### Usage
+1. Upload this directory to a PHP web root, for example `/www/wwwroot/aide/`.
+2. Make `cache/` writable by the PHP-FPM user:
+   ```bash
+   chown -R www:www cache
+   chmod -R 775 cache
+   ```
+3. Open `index.php` in a browser.
+4. Use `index.php?line=2` to preselect a download line. `line=-1` means direct GitHub download.
+5. For Nginx, deny direct access to `cache/`:
+   ```nginx
+   location ^~ /cache/ {
+       deny all;
+   }
+   ```
+
+## 日本語
+
+### 必要環境
+- PHP 7.4 以上（PHP 8.x 推奨）
+- 拡張モジュール：`curl`、`openssl`、`json`
+- 書き込み可能な `cache/` ディレクトリ
+- データベース、Composer は不要
+
+### 使い方
+1. このディレクトリを PHP の Web ルート（例：`/www/wwwroot/aide/`）へアップロードします。
+2. PHP-FPM ユーザーが `cache/` に書き込めるようにします。
+3. ブラウザで `index.php` を開きます。
+4. `index.php?line=2` で回線を指定できます。`line=-1` は GitHub 直接接続です。
+5. Nginx では `cache/` への直接アクセスを拒否してください。
+
